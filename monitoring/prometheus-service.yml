@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus-service
+  namespace: notes-app
+  labels:
+    app: prometheus
+spec:
+  # NodePort so the Prometheus UI is reachable at http://<minikube-ip>:30090
+  type: NodePort
+  selector:
+    app: prometheus
+  ports:
+    - port: 9090
+      targetPort: 9090
+      nodePort: 30090

@@ -1,0 +1,24 @@
+# Prometheus config for the docker compose stack (static targets).
+# The Kubernetes version is monitoring/prometheus.yml (service discovery).
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: frontend-service
+    static_configs:
+      - targets: ["frontend-service:5000"]
+        labels:
+          service: frontend-service
+  - job_name: api-service
+    static_configs:
+      - targets: ["api-service:5001"]
+        labels:
+          service: api-service
+  - job_name: stats-service
+    static_configs:
+      - targets: ["stats-service:5002"]
+        labels:
+          service: stats-service
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,13 @@
+# Secrets never go to GitHub; Jenkins injects them from credentials.
+secrets/
+.env
+
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+
+# Pipeline outputs
+test-reports/
+screenshots/functional/*.png
